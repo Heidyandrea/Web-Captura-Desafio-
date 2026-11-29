@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Black Friday NeuroFluency · Hasta 67% OFF">
-<meta property="og:description" content="Anótate en la lista de espera: webinar en vivo con Heidy el lunes 30 de noviembre y precio Black Friday solo para la lista.">
+<meta property="og:description" content="Clase gratis en vivo con Heidy el lunes 30 de noviembre: cómo hablar inglés en 3 meses. Al final, el precio Black Friday con hasta 67% OFF.">
 <meta property="og:image" content="https://desafio.englishwithheidy.com/inscripcion/img/plataforma.webp">
 <meta name="theme-color" content="#050507">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -282,19 +282,19 @@ footer a{color:var(--muted)}
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge">🔥 Solo 1 vez al año</span>
+    <span class="badge">🎓 Clase gratis en vivo · lunes 30</span>
     <div class="mega">
       <span class="bf">Black Friday</span>
       <span class="off gold"><small>NEUROFLUENCY ENGLISH COURSE</small>Hasta 67% OFF</span>
     </div>
-    <h1 class="sub">Habla inglés en 90 días con el método que <span class="gold">activa tu cerebro</span>, no tu memoria</h1>
-    <p class="lead">El precio Black Friday se revela en un <b>webinar en vivo con Heidy el lunes 30 de noviembre a las 8 p. m. hora de Nueva York (7 p. m. Texas · 5 p. m. California)</b>. El enlace para comprar con descuento llega <b>solo a quienes están en la lista</b>.</p>
+    <h1 class="sub">Clase gratis en vivo: cómo hablar inglés en 3 meses con el método que <span class="gold">activa tu cerebro</span>, no tu memoria</h1>
+    <p class="lead">Clase en vivo con Heidy el <b>lunes 30 de noviembre a las 8 p. m. hora de Nueva York (7 p. m. Texas · 5 p. m. California)</b>. Al final te muestro el precio Black Friday, con hasta 67% OFF, <b>solo para quienes reserven su lugar</b>.</p>
 
     <div class="grid" id="lista">
       <form class="formcard" id="wlForm" novalidate>
-        <span class="ribbon">Lista de espera · gratis</span>
-        <h2>Anótate y recibe el <span class="gold">precio Black Friday</span></h2>
-        <p class="s">Te enviamos el enlace del webinar y de la oferta por WhatsApp y correo.</p>
+        <span class="ribbon">Clase en vivo · gratis</span>
+        <h2>Reserva tu lugar en la <span class="gold">clase gratis</span></h2>
+        <p class="s">Te enviamos el enlace de la clase y el precio Black Friday por WhatsApp y correo.</p>
         <div class="f">
           <label for="wlNombre">Tu nombre</label>
           <input class="in" id="wlNombre" name="nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?" maxlength="80" required>
@@ -315,7 +315,7 @@ footer a{color:var(--muted)}
           </div>
           <label class="chk"><input type="checkbox" id="wlOk" checked> <span>Acepto recibir por WhatsApp y correo el enlace del webinar y de la oferta Black Friday. Puedo salir cuando quiera.</span></label>
           <p class="err" id="wlErr" role="alert"></p>
-          <button class="btn btn-gold" id="wlBtn" type="submit">🔥 Quiero el precio Black Friday</button>
+          <button class="btn btn-gold" id="wlBtn" type="submit">🎓 Reservar mi lugar gratis</button>
           <p class="fine">Tus datos están seguros. Ver <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
         </div>
       </form>
@@ -531,7 +531,7 @@ form.addEventListener('submit', async e => {
   try { ewhLS.set('ewh_bf_done', { n: nombre.split(/\s+/)[0], t: Date.now() }); } catch (x) {}
   location.href = GRACIAS + (location.search || '');
 });
-window.addEventListener('pageshow', () => { btn.disabled = false; btn.textContent = '🔥 Quiero el precio Black Friday'; });
+window.addEventListener('pageshow', () => { btn.disabled = false; btn.textContent = '🎓 Reservar mi lugar gratis'; });
 </script>
 </body>
 </html>
