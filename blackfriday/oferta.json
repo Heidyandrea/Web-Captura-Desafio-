@@ -1,0 +1,104 @@
+{
+  "campana": "Black Friday NeuroFluency 2026",
+  "actualizado": "2026-11-30",
+  "pagina_de_pago": "https://desafio.englishwithheidy.com/blackfriday",
+  "abre": "2026-11-30T21:00:00-05:00",
+  "cierra": "2026-12-02T23:59:59-05:00",
+  "cierre_texto": "miércoles 2 de diciembre a las 11:59 p. m. hora de Nueva York (= Ecuador y Colombia; 10:59 p. m. México y Texas; 8:59 p. m. California; 1:59 a. m. del jueves en Chile y Argentina)",
+  "precio_normal_usd": 597,
+  "valor_total_usd": 1520,
+  "opciones": [
+    {
+      "nombre": "NeuroFluency Black",
+      "precio_usd": 197,
+      "descuento": "67% OFF",
+      "cuotas": "pago único o 2 cuotas de US$103,46 (con tarjeta)",
+      "para_quien": "Para quien no puede conectarse a sesiones en vivo por trabajo u horarios y quiere estudiar a su ritmo.",
+      "incluye": [
+        "NeuroFluency English Course completo · 5 fases (grabado)",
+        "Los 9 bonos",
+        "Acceso de por vida",
+        "Comunidad en Hotmart para preguntas",
+        "Certificado",
+        "Garantía de 7 días"
+      ],
+      "no_incluye": [
+        "8 mentorías en vivo con Heidy durante 3 meses",
+        "Soporte 7 días a la semana"
+      ],
+      "checkout": "https://pay.hotmart.com/U104368990X?checkoutMode=10"
+    },
+    {
+      "nombre": "NeuroFluency Course",
+      "precio_usd": 397,
+      "descuento": "33% OFF",
+      "cuotas": "pago único o hasta 8 cuotas de US$55 (con tarjeta)",
+      "para_quien": "Para quien quiere practicar con Heidy, resolver dudas en vivo y tener acompañamiento cercano los primeros 3 meses.",
+      "incluye": [
+        "NeuroFluency English Course completo · 5 fases (grabado)",
+        "Los 9 bonos",
+        "Acceso de por vida",
+        "Comunidad en Hotmart para preguntas",
+        "Certificado",
+        "Garantía de 7 días",
+        "8 mentorías en vivo con Heidy durante 3 meses",
+        "Soporte 7 días a la semana"
+      ],
+      "no_incluye": [],
+      "checkout": "https://pay.hotmart.com/S108296516N?off=4498e16q&checkoutMode=10"
+    }
+  ],
+  "diferencia": "Las dos opciones traen el mismo curso, los 9 bonos, acceso de por vida, comunidad en Hotmart, certificado y garantía de 7 días. La única diferencia es el acompañamiento en vivo: NeuroFluency Course suma 8 mentorías en vivo con Heidy durante 3 meses y soporte 7 días a la semana.",
+  "bonos": [
+    {
+      "nombre": "Desafío 21 días",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Bootcamp de inglés para el mundo laboral",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Domina tu entrevista en inglés",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "El código de fluidez nativa",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Guía express para viajar sin límites",
+      "valor_usd": 147
+    },
+    {
+      "nombre": "El manual antinervios",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Protocolo Cero Vergüenza",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Kit SOS English",
+      "valor_usd": 97
+    },
+    {
+      "nombre": "Gimnasia vocal",
+      "valor_usd": 97
+    }
+  ],
+  "despues_de_pagar": "El acceso llega al instante al correo usado en el pago. Antes de terminar aparece una oferta opcional (Luna AI); se puede aceptar o seguir sin ella.",
+  "impuestos": "El precio está en dólares. Según el país, el banco o Hotmart pueden sumar impuestos o comisiones de cambio; eso no depende de NeuroFluency ni de Heidy.",
+  "pago_en_moneda_local": "En la página de pago se toca 'Change country' para ver la moneda local y los métodos del país.",
+  "soporte": {
+    "heidy_programa": "https://wa.me/593963300100",
+    "pablo_pagos": "https://wa.me/593992969267"
+  },
+  "reglas_para_el_agente": [
+    "No enviar enlaces de pago antes de la hora de apertura ni después del cierre.",
+    "No inventar descuentos, cuotas ni bonos que no estén aquí.",
+    "Si la persona no puede asistir en vivo, recomendar NeuroFluency Black; si quiere acompañamiento, NeuroFluency Course.",
+    "Problemas con el pago o la tarjeta: pasar el contacto de Pablo."
+  ],
+  "mensaje_opciones_whatsapp": "🖤 *Black Friday NeuroFluency* (hasta 67% OFF)\n\nTienes 2 opciones. Las dos traen el curso completo de 5 fases, los 9 bonos, acceso de por vida, comunidad en Hotmart, certificado y garantía de 7 días:\n\n💜 *NeuroFluency Black · US$197*\nA tu ritmo, *sin sesiones en vivo*. Pago único o 2 cuotas.\n👉 https://pay.hotmart.com/U104368990X?checkoutMode=10\n\n⭐ *NeuroFluency Course · US$397*\nTodo lo anterior + *8 mentorías en vivo con Heidy por 3 meses* y soporte 7 días. Hasta 8 cuotas de US$55.\n👉 https://pay.hotmart.com/S108296516N?off=4498e16q&checkoutMode=10\n\nVer todo el detalle: https://desafio.englishwithheidy.com/blackfriday\n\n⏳ Cierra el miércoles 2 de diciembre a las 11:59 p. m. (hora de Nueva York)."
+}
