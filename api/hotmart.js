@@ -29,7 +29,12 @@ const COMPRA = ['PURCHASE_APPROVED', 'PURCHASE_COMPLETE'];
 const EXTRA = String(process.env.HOTMART_EXTRA_IDS || '8895925,8896209,8981917,8982076');
 const IDS = [...new Set((String(process.env.HOTMART_PRODUCT_ID || '') + (process.env.HOTMART_PRODUCT_ID ? ',' + EXTRA : ''))
   .split(',').map(x => x.trim()).filter(Boolean))];
-const esPrincipal = (id) => !IDS.length || String(id) === IDS[0];
+// Productos que también cuentan como "el curso" (etiqueta Comprador NeuroFluency, sale de los correos de venta).
+// 7182815 NeuroFluency Program = NeuroFluency Black (Black Friday 2026, US$197). Se cambia con HOTMART_CURSO_EXTRA.
+const CURSO_EXTRA = String(process.env.HOTMART_CURSO_EXTRA || '7182815').split(',').map(x => x.trim()).filter(Boolean);
+CURSO_EXTRA.forEach(x => { if (IDS.length && !IDS.includes(x)) IDS.push(x); });
+const PRECIO_PROD = { '7182815': 197 };
+const esPrincipal = (id) => !IDS.length || String(id) === IDS[0] || CURSO_EXTRA.includes(String(id));
 const REEMBOLSO = ['PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK'];
 const RECHAZO = 'PURCHASE_CANCELED'; // Hotmart: tarjeta rechazada / pago no aprobado (no es reembolso)
 const ABANDONO = 'PURCHASE_OUT_OF_SHOPPING_CART';
@@ -49,7 +54,7 @@ function parse(b) {
   let valorUsd = null;
   if (moneda === 'USD' && valor != null) valorUsd = valor;
   else if (String(orig.currency_value || '').toUpperCase() === 'USD' && orig.value != null) valorUsd = Number(orig.value);
-  else if (COMPRA.includes(b.event) && esPrincipal(prod.id)) valorUsd = Number(process.env.PRECIO_USD || 397);
+  else if (COMPRA.includes(b.event) && esPrincipal(prod.id)) valorUsd = Number(PRECIO_PROD[String(prod.id)] || process.env.PRECIO_USD || 397);
   const sck = String(origin.sck || d.sck || '').trim().toLowerCase();
   const name = String(buyer.name || '').trim();
   return {
@@ -187,8 +192,9 @@ module.exports = async (req, res) => {
   if (!v.evento) return res.status(200).json({ ok: true, ignorado: true });
   const esNuestro = !IDS.length || IDS.includes(v.producto_id);
   const principal = esPrincipal(v.producto_id);
-  const nombreProd = principal ? 'NeuroFluency English Course' : (v.producto || 'Producto ' + v.producto_id);
+  const nombreProd = CURSO_EXTRA.includes(String(v.producto_id)) ? 'NeuroFluency Black' : principal ? 'NeuroFluency English Course' : (v.producto || 'Producto ' + v.producto_id);
   const tagCompra = principal ? 'Comprador NeuroFluency' : 'Comprador ' + nombreProd;
+  const extraTags = CURSO_EXTRA.includes(String(v.producto_id)) ? ['Comprador NeuroFluency Black'] : [];
   const salida = { ok: true, evento: v.evento };
 
   // 1) Supabase (sabemos si es nuevo + datos del visitante)
@@ -215,11 +221,11 @@ module.exports = async (req, res) => {
     }).then(ok => { salida.meta = ok ? 'Purchase' : 'error';
       if (ok && key && vis && vis.id) return rpc('nf_api_venta_capi', { p_key: key, p_id: vis.id }).catch(() => {}); })
       .catch(e => console.error('capi', e.message)));
-    tareas.push(etiquetar(v, [tagCompra], principal ? ['Carrito Abandonado NF', 'Pago Rechazado NF'] : []).catch(e => console.error('sio', e.message)));
+    tareas.push(etiquetar(v, [tagCompra].concat(extraTags), principal ? ['Carrito Abandonado NF', 'Pago Rechazado NF'] : []).catch(e => console.error('sio', e.message)));
   } else if (esNuestro && principal && v.evento === ABANDONO && v.email) {
     const dia = new Date().toISOString().slice(0, 10);
     tareas.push(capi('CheckoutAbandonado', 'abandono.' + sha256(v.email).slice(0, 16) + '.' + dia, v, vis, {
-      content_name: 'NeuroFluency English Course', value: Number(process.env.PRECIO_USD || 397), currency: 'USD'
+      content_name: nombreProd, value: Number(PRECIO_PROD[String(v.producto_id)] || process.env.PRECIO_USD || 397), currency: 'USD'
     }).then(ok => { salida.meta = ok ? 'CheckoutAbandonado' : 'error'; }).catch(e => console.error('capi', e.message)));
     tareas.push(etiquetar(v, ['Carrito Abandonado NF'], []).catch(e => console.error('sio', e.message)));
   } else if (esNuestro && principal && nuevo && v.evento === RECHAZO && v.email) {
