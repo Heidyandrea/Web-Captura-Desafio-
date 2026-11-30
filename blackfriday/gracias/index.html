@@ -135,6 +135,13 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:800;letter-spacing
 .btn-wa i{font-size:24px}
 .btn-cal{background:transparent;border:1px solid rgba(232,190,98,.5);color:var(--gold-2);font-size:14px;padding:14px;animation:none}
 @keyframes p{50%{transform:scale(1.03)}}
+.alert{margin:6px 0 10px;background:var(--red);color:#fff;font-weight:800;font-size:15px;text-align:center;padding:10px 14px;border-radius:12px}
+.card b{color:var(--text)}
+.again{margin-top:10px;text-align:center}.again a{color:var(--wa);font-weight:700;text-decoration:underline}
+.btn-yt{margin-top:12px;background:#FF0033;color:#fff}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:var(--wa);color:#04220f;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+body{padding-bottom:84px}
+
 .date{display:flex;gap:14px;align-items:center;text-align:left;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .cal{flex-shrink:0;width:58px;border-radius:10px;overflow:hidden;text-align:center;background:#fff;color:#111}
 .cal .m{background:var(--red);color:#fff;font-size:10.5px;font-weight:800;padding:3px 0}
@@ -154,25 +161,27 @@ footer a{color:var(--muted)}
 
 <main class="wrap">
   <div class="steps"><span class="ok">✓ Lista</span><span class="now">2 · Grupo</span><span>3 · Webinar</span></div>
+  <div class="alert">⚠️ ¡Espera! Falta 1 paso para recibir el enlace de la clase</div>
   <h1><span id="hola">¡Listo!</span> Tu lugar está <span class="gold">guardado</span></h1>
-  <p class="lead">Falta <b>un último paso</b>: entra al grupo de WhatsApp. Ahí llega el enlace del webinar y el <b>precio Black Friday</b> apenas se abra.</p>
+  <div class="card">
+    <h2>Entra ahora al grupo de WhatsApp</h2>
+    <p>Por el grupo te llega el enlace de la clase en vivo y el precio Black Friday. <b>Si no entras, no te llega.</b></p>
+    <a class="btn btn-wa" id="waBtn" href="https://chat.whatsapp.com/KVEzeetN3n37kgQXo867Bz"><i class="fa-brands fa-whatsapp"></i> Entrar al grupo de WhatsApp</a>
+    <p class="again" id="waAgain" hidden>¿No se abrió WhatsApp? <a href="https://chat.whatsapp.com/KVEzeetN3n37kgQXo867Bz">Toca aquí</a>.</p>
+  </div>
   <div class="bar"><div></div></div>
   <p class="barl">80% completado · solo falta entrar al grupo</p>
-
-  <div class="card">
-    <h2>Grupo Black Friday NeuroFluency</h2>
-    <p>Ahí llegan el enlace del webinar y el de la oferta Black Friday.</p>
-    <a class="btn btn-wa" id="waBtn" href="https://chat.whatsapp.com/KVEzeetN3n37kgQXo867Bz"><i class="fa-brands fa-whatsapp"></i> Entrar al grupo de WhatsApp</a>
-  </div>
 
   <div class="date">
     <div class="cal"><div class="m">NOV</div><div class="d">30</div><div class="w">lunes</div></div>
     <div><b>Webinar en vivo · 8:00 p. m. (hora del Este, EE. UU.)</b><small>EE. UU.: 8 p. m. Este · 7 p. m. Centro · 6 p. m. Montaña · 5 p. m. Pacífico. También 8 p. m. Ecuador, Colombia y Perú · 7 p. m. México · 10 p. m. Chile y Argentina · en YouTube</small></div>
   </div>
+  <a class="btn btn-yt" id="ytBtn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=dh_ZpIcDGkc"><i class="fa-brands fa-youtube"></i> Activar recordatorio en YouTube</a>
   <a class="btn btn-cal" id="calBtn" target="_blank" rel="noopener" href="#">📅 Agregar a mi calendario</a>
 
   <div class="warn"><i class="fa-solid fa-shield-halved"></i><div><b>Los únicos números oficiales son el de Heidy (+593 96 330 0100) y el de Pablo (+593 99 296 9267).</b> Nadie del equipo te pedirá pagos por otro número.</div></div>
 </main>
+<a class="sticky" id="waSticky" href="https://chat.whatsapp.com/KVEzeetN3n37kgQXo867Bz"><i class="fa-brands fa-whatsapp"></i> Entrar al grupo · último paso</a>
 <footer><a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a></footer>
 
 <script>
@@ -184,10 +193,16 @@ const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
   '&dates=20261201T010000Z/20261201T023000Z' +
   '&details=' + encodeURIComponent('El enlace del en vivo llega por el grupo de WhatsApp y por correo. Grupo: ' + GRUPO);
 document.getElementById('calBtn').href = cal;
-document.getElementById('waBtn').addEventListener('click', e => {
+function irGrupo(e, boton) {
   e.preventDefault();
-  ewhTrack('Contact', { content_name: 'BF2026_GRUPO_WA' }, false, { boton: 'bf_gracias_grupo' });
+  ewhTrack('Contact', { content_name: 'BF2026_GRUPO_WA' }, false, { boton: boton });
+  document.getElementById('waAgain').hidden = false;
   setTimeout(() => { location.href = GRUPO; }, 250);
+}
+document.getElementById('waBtn').addEventListener('click', e => irGrupo(e, 'bf_gracias_grupo'));
+document.getElementById('waSticky').addEventListener('click', e => irGrupo(e, 'bf_gracias_grupo_fijo'));
+document.getElementById('ytBtn').addEventListener('click', () => {
+  ewhTrack('Contact', { content_name: 'BF2026_YOUTUBE' }, false, { boton: 'bf_gracias_youtube' });
 });
 </script>
 </body>
