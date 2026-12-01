@@ -215,7 +215,55 @@ footer a{color:var(--muted)}
 .sticky .btn{max-width:420px;padding:14px;font-size:14.5px}
 .sticky small{color:var(--muted);font-size:12px;white-space:nowrap}
 body.is-closed .sticky{display:none}
-@media (prefers-reduced-motion:reduce){.tape .track{animation:none}html{scroll-behavior:auto}}
+.pay{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+@media (max-width:760px){.pay{grid-template-columns:1fr}}
+.pay h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.methods{display:flex;flex-wrap:wrap;gap:8px}
+.methods span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;background:#191722;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.methods i{color:var(--gold-2);font-size:15px}
+.pay small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.payhelp{border-left:2px solid rgba(37,211,102,.5);padding-left:16px}
+@media (max-width:760px){.payhelp{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}}
+.payhelp p{font-size:14px;color:#D6D3E2}
+.payhelp .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.payhelp a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:13.5px;border-radius:10px;padding:9px 12px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.45);color:#C9F7DA}
+.payhelp a i{color:var(--wa);font-size:17px}
+.plan .methods-mini{font-size:12.5px;color:var(--muted);text-align:center}
+.plan .methods-mini i{color:var(--muted);margin:0 3px}
+/* Bonos: carrusel */
+.car{position:relative;margin-top:22px}
+.track2{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.track2::-webkit-scrollbar{display:none}
+.bcard{flex:0 0 min(86%,520px);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .2s,border-color .2s}
+.bcard:hover,.bcard:focus-visible{border-color:rgba(232,190,98,.6);transform:translateY(-3px);outline:none}
+.bcard .im{aspect-ratio:16/10;background:#0b0912;display:grid;place-items:center}
+.bcard img{width:100%;height:100%;object-fit:contain;display:block}
+.bcard .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+.bcard .num{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.bcard b{display:block;font-size:15.5px}
+.bcard .val{color:var(--gold-2);font-weight:800;font-size:14px;white-space:nowrap}
+.bcard .more{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.arrow{position:absolute;top:38%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,190,98,.5);background:rgba(5,5,7,.85);color:var(--gold-2);display:grid;place-items:center;cursor:pointer;font-size:18px;z-index:2}
+.arrow.l{left:-8px}.arrow.r{right:-8px}
+@media (max-width:600px){.arrow{display:none}}
+.dots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#2E2B38;cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--gold);width:22px;border-radius:99px}
+.tally{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:#D6D3E2}
+.tally b{font-family:var(--display);font-size:26px;color:var(--gold-2);font-variant-numeric:tabular-nums}
+dialog.bm{border:1px solid rgba(232,190,98,.5);border-radius:20px;background:#0E0C14;color:var(--text);padding:0;max-width:min(760px,94vw);width:100%}
+dialog.bm::backdrop{background:rgba(0,0,0,.78)}
+.bm img{width:100%;display:block;background:#0b0912}
+.bm .bd{padding:16px 18px 18px}
+.bm h3{font-family:var(--display);font-size:22px;line-height:1.15}
+.bm ul{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:7px;font-size:15px;color:#D6D3E2}
+.bm li::before{content:"✦ ";color:var(--gold)}
+.bm .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bm .val{color:var(--gold-2);font-weight:800}
+.bm .nav{display:flex;gap:8px}
+.bm .nav button,.bm .x{font:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:8px 12px;cursor:pointer;background:#1A1823;color:var(--text);border:1px solid var(--line)}
+.bm .x{position:absolute;top:10px;right:10px;background:rgba(5,5,7,.8)}
+@media (prefers-reduced-motion:reduce){.tape .track{animation:none}html{scroll-behavior:auto}.track2{scroll-behavior:auto}.bcard{transition:none}}
 </style>
 </head>
 <body>
@@ -260,6 +308,7 @@ body.is-closed .sticky{display:none}
       <div class="spacer"></div>
       <a class="btn btn-purple js-buy" data-plan="black" href="#">Quiero NeuroFluency Black</a>
       <p class="after">Pago seguro en Hotmart · acceso inmediato a tu correo</p>
+      <p class="methods-mini"><i class="fa-regular fa-credit-card"></i>Tarjeta · <i class="fa-brands fa-paypal"></i>PayPal · <i class="fa-brands fa-apple"></i>Apple Pay · <a href="#pago">otros métodos</a></p>
     </article>
 
     <!-- OPCIÓN 2 -->
@@ -286,7 +335,30 @@ body.is-closed .sticky{display:none}
       <div class="spacer"></div>
       <a class="btn btn-gold js-buy" data-plan="course" href="#">Quiero NeuroFluency Course</a>
       <p class="after">Pago seguro en Hotmart · acceso inmediato a tu correo</p>
+      <p class="methods-mini"><i class="fa-regular fa-credit-card"></i>Tarjeta · <i class="fa-brands fa-paypal"></i>PayPal · <i class="fa-brands fa-apple"></i>Apple Pay · <a href="#pago">otros métodos</a></p>
     </article>
+  </div>
+
+  <div class="pay" id="pago">
+    <div>
+      <h3>Formas de pago</h3>
+      <div class="methods">
+        <span><i class="fa-regular fa-credit-card"></i>Tarjeta de crédito o débito</span>
+        <span><i class="fa-solid fa-clone"></i>Pago con 2 tarjetas</span>
+        <span><i class="fa-brands fa-paypal"></i>PayPal</span>
+        <span><i class="fa-brands fa-apple"></i>Apple Pay</span>
+        <span><i class="fa-solid fa-calendar-check"></i>Pay Later</span>
+        <span><i class="fa-solid fa-globe"></i>Métodos de tu país</span>
+      </div>
+      <small>En la página de pago toca <b>“Change country”</b> para ver tu moneda y los métodos disponibles en tu país. Las cuotas son con tarjeta.</small>
+    </div>
+    <div class="payhelp">
+      <p><b>¿Problemas con el pago o necesitas otro método?</b> Escríbenos y te ayudamos, o te enviamos otro enlace de pago.</p>
+      <div class="row">
+        <a href="https://wa.me/593992969267?text=Hola%20Pablo%2C%20necesito%20ayuda%20con%20mi%20pago%20del%20Black%20Friday%20de%20NeuroFluency" target="_blank" rel="noopener" data-sop="pablo_pago"><i class="fa-brands fa-whatsapp"></i>Pablo · pagos</a>
+        <a href="https://wa.me/593963300100?text=Hola%20Heidy%2C%20quiero%20pagar%20el%20Black%20Friday%20de%20NeuroFluency%20y%20necesito%20ayuda" target="_blank" rel="noopener" data-sop="heidy_pago"><i class="fa-brands fa-whatsapp"></i>Heidy</a>
+      </div>
+    </div>
   </div>
 
   <div class="why">
@@ -317,18 +389,26 @@ body.is-closed .sticky{display:none}
 
 <section class="wrap narrow">
   <h2>Los 9 bonos, en las <span class="gold">dos opciones</span></h2>
-  <div class="bonos">
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-desafio-21.webp" alt="Desafío 21 días" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Desafío 21 días</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-bootcamp.webp" alt="Bootcamp de inglés para el mundo laboral" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Bootcamp de inglés para el mundo laboral</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-entrevista.webp" alt="Domina tu entrevista en inglés" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Domina tu entrevista en inglés</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-fluidez-nativa.webp" alt="El código de fluidez nativa" loading="lazy" decoding="async"></div><figcaption class="cap"><b>El código de fluidez nativa</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-guia-viajar.webp" alt="Guía express para viajar sin límites" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Guía express para viajar sin límites</b><span>US$147</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-manual-antinervios.webp" alt="El manual antinervios" loading="lazy" decoding="async"></div><figcaption class="cap"><b>El manual antinervios</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-cero-verguenza.webp" alt="Protocolo Cero Vergüenza" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Protocolo Cero Vergüenza</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-kit-sos.webp" alt="Kit SOS English" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Kit SOS English</b><span>US$97</span></figcaption></figure>
-    <figure class="bono"><div class="im"><img src="/blackfriday/img/bono-gimnasia-vocal.webp" alt="Gimnasia vocal" loading="lazy" decoding="async"></div><figcaption class="cap"><b>Gimnasia vocal</b><span>US$97</span></figcaption></figure>
+  <p class="sub">Desliza para verlos y toca cada uno para ver qué incluye.</p>
+  <div class="car">
+    <button type="button" class="arrow l" aria-label="Bono anterior">‹</button>
+    <div class="track2" id="btrack">
+      <button type="button" class="bcard" data-i="0" aria-label="Ver bono 1: Desafío 21 días"><div class="im"><img src="/blackfriday/img/bono-desafio-21.webp" alt="Desafío 21 días" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 1 de 9</span><b>Desafío 21 días</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="1" aria-label="Ver bono 2: Bootcamp de inglés para el mundo laboral"><div class="im"><img src="/blackfriday/img/bono-bootcamp.webp" alt="Bootcamp de inglés para el mundo laboral" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 2 de 9</span><b>Bootcamp de inglés para el mundo laboral</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="2" aria-label="Ver bono 3: Domina tu entrevista en inglés"><div class="im"><img src="/blackfriday/img/bono-entrevista.webp" alt="Domina tu entrevista en inglés" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 3 de 9</span><b>Domina tu entrevista en inglés</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="3" aria-label="Ver bono 4: El código de fluidez nativa"><div class="im"><img src="/blackfriday/img/bono-fluidez-nativa.webp" alt="El código de fluidez nativa" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 4 de 9</span><b>El código de fluidez nativa</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="4" aria-label="Ver bono 5: Guía express para viajar sin límites"><div class="im"><img src="/blackfriday/img/bono-guia-viajar.webp" alt="Guía express para viajar sin límites" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 5 de 9</span><b>Guía express para viajar sin límites</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$147</span></div></button>
+      <button type="button" class="bcard" data-i="5" aria-label="Ver bono 6: El manual antinervios"><div class="im"><img src="/blackfriday/img/bono-manual-antinervios.webp" alt="El manual antinervios" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 6 de 9</span><b>El manual antinervios</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="6" aria-label="Ver bono 7: Protocolo Cero Vergüenza"><div class="im"><img src="/blackfriday/img/bono-cero-verguenza.webp" alt="Protocolo Cero Vergüenza" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 7 de 9</span><b>Protocolo Cero Vergüenza</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="7" aria-label="Ver bono 8: Kit SOS English"><div class="im"><img src="/blackfriday/img/bono-kit-sos.webp" alt="Kit SOS English" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 8 de 9</span><b>Kit SOS English</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+      <button type="button" class="bcard" data-i="8" aria-label="Ver bono 9: Gimnasia vocal"><div class="im"><img src="/blackfriday/img/bono-gimnasia-vocal.webp" alt="Gimnasia vocal" loading="lazy" decoding="async"></div><div class="cap"><div><span class="num">Bono 9 de 9</span><b>Gimnasia vocal</b><span class="more">Toca para ver qué incluye</span></div><span class="val">US$97</span></div></button>
+    </div>
+    <button type="button" class="arrow r" aria-label="Bono siguiente">›</button>
   </div>
-  <p class="bonos-total">Valor de los 9 bonos: <b>US$923</b></p>
+  <div class="dots" id="bdots"></div>
+  <p class="tally">Valor de los 9 bonos <b>US$923</b> · incluidos en Black y en Course</p>
+  <dialog class="bm" id="bmodal"><button type="button" class="x" aria-label="Cerrar">✕</button><img id="bmImg" alt=""><div class="bd"><span class="num" id="bmNum" style="font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase"></span><h3 id="bmT"></h3><ul id="bmL"></ul><div class="foot"><span class="val" id="bmV"></span><div class="nav"><button type="button" id="bmP">‹ Anterior</button><button type="button" id="bmN">Siguiente ›</button></div></div><a class="btn btn-gold" href="#opciones" id="bmGo" style="margin-top:14px">Ver las 2 opciones</a></div></dialog>
+  <script>window.BONOS=[{"s": "desafio-21", "n": "Desafío 21 días", "v": 97, "d": ["Acelera tu inglés con un reto diario de 21 días", "Premio a los mejores estudiantes", "Ambiente de personas comprometidas", "Adiós a la procrastinación"]}, {"s": "bootcamp", "n": "Bootcamp de inglés para el mundo laboral", "v": 97, "d": ["El mapa del empleo remoto: gana en dólares o euros desde casa", "Inglés corporativo sin miedo: juntas y jefes extranjeros", "Oportunidades locales: multinacionales y turismo"]}, {"s": "entrevista", "n": "Domina tu entrevista en inglés", "v": 97, "d": ["El Currículum Imán: tu CV en inglés para EE. UU. y Europa", "Preguntas trampa: “Tell me about yourself”", "El arte de brillar: seguridad en los primeros 3 minutos"]}, {"s": "fluidez-nativa", "n": "El código de fluidez nativa", "v": 97, "d": ["Taller de los 44 sonidos del inglés americano", "Posición correcta de boca, lengua y garganta", "Te quitas la pena y suenas natural"]}, {"s": "guia-viajar", "n": "Guía express para viajar sin límites", "v": 147, "d": ["Planificación, aeropuerto, alojamiento y transporte", "Compras, restaurantes y emergencias", "Nunca más en blanco cuando te hablen en inglés de viaje"]}, {"s": "manual-antinervios", "n": "El manual antinervios", "v": 97, "d": ["Apagas el “traductor automático”", "Dejas de sobrepensar cada palabra", "Respondes natural en 3 segundos o menos"]}, {"s": "cero-verguenza", "n": "Protocolo Cero Vergüenza", "v": 97, "d": ["Guía de seguridad comunicativa", "Pierde el miedo al ridículo", "Seguridad al hablar, paso a paso"]}, {"s": "kit-sos", "n": "Kit SOS English", "v": 97, "d": ["Tu kit de salvavidas en inglés", "Manual de frases esenciales para cada situación", "En el celular, siempre a la mano"]}, {"s": "gimnasia-vocal", "n": "Gimnasia vocal", "v": 97, "d": ["Destraba tu lengua en 5 minutos", "Ejercicios en audio para practicar donde sea", "Prepara tu voz antes de hablar inglés"]}];</script>
 </section>
 
 <section class="wrap narrow">
@@ -400,6 +480,24 @@ function tick() {
   setTimeout(tick, 1000);
 }
 tick();
+// Bonos: carrusel + detalle
+(function(){
+  const tr=document.getElementById('btrack'), cards=[...tr.querySelectorAll('.bcard')], dots=document.getElementById('bdots'), B=window.BONOS||[];
+  cards.forEach((c,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Ir al bono '+(i+1));d.onclick=()=>c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});dots.appendChild(d)});
+  const ds=[...dots.children]; const mark=i=>ds.forEach((d,j)=>d.setAttribute('aria-current',j===i?'true':'false'));mark(0);
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(cards.indexOf(e.target))}),{root:tr,threshold:[.6]});cards.forEach(c=>io.observe(c))}
+  const step=()=>cards[0].getBoundingClientRect().width+14;
+  document.querySelector('.arrow.l').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
+  document.querySelector('.arrow.r').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+  const m=document.getElementById('bmodal'); let cur=0;
+  function show(i){cur=(i+B.length)%B.length;const b=B[cur];document.getElementById('bmImg').src='/blackfriday/img/bono-'+b.s+'.webp';document.getElementById('bmImg').alt=b.n;document.getElementById('bmNum').textContent='Bono '+(cur+1)+' de '+B.length;document.getElementById('bmT').textContent=b.n;document.getElementById('bmL').innerHTML=b.d.map(x=>'<li>'+x.replace(/[<>&]/g,'')+'</li>').join('');document.getElementById('bmV').textContent='Valor: US$'+b.v+' · incluido en las dos opciones'}
+  cards.forEach((c,i)=>c.addEventListener('click',()=>{show(i);if(m.showModal)m.showModal();else m.setAttribute('open','');try{ewhTrack('ViewContent',{content_name:'BF2026_BONO_'+(i+1)},false,{boton:'bf_bono_'+(i+1)})}catch(x){}}));
+  document.getElementById('bmP').onclick=()=>show(cur-1);document.getElementById('bmN').onclick=()=>show(cur+1);
+  const close=()=>{if(m.close)m.close();else m.removeAttribute('open')};
+  m.querySelector('.x').onclick=close;document.getElementById('bmGo').onclick=close;
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  m.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+})();
 </script>
 </body>
 </html>
